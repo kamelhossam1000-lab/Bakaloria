@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>منصة أبحاث ثانية بكالوريا</title>
+<meta name="claude:search" content="نموذج أولي لمنصة عربية لطلب الأبحاث المدرسية لطلاب ثانية بكالوريا في مصر. يختار الطالب بحث مادة واحدة أو باكدج 4 مواد، ويوزع خمسة أسئلة على أعضاء المجموعة، ويرفع إثبات الدفع ويتابع طلباته. تصميم أزرق هادئ يشبه منصات الخدمات التعليمية.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f6fb;--card:#fff;--tx:#14213d;--mut:#6b7488;--pri:#2b4acb;--pri2:#eef1ff;--bd:#dfe3ee;--ok:#1b8a5a;--warn:#fff7e0;--warnt:#7a5200;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111522;--card:#1a2033;--tx:#eaeefb;--mut:#9aa3bb;--pri:#7b93ff;--pri2:#232b4a;--bd:#2c3554;--ok:#4cc38a;--warn:#33290f;--warnt:#f2cf7a}}
+:root[data-theme="dark"]{--bg:#111522;--card:#1a2033;--tx:#eaeefb;--mut:#9aa3bb;--pri:#7b93ff;--pri2:#232b4a;--bd:#2c3554;--ok:#4cc38a;--warn:#33290f;--warnt:#f2cf7a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Cairo,Tahoma,Arial,sans-serif;line-height:1.7}
+.w{max-width:680px;margin:0 auto;padding:14px}
+h1{font-size:22px;margin:6px 0;color:var(--pri)}
+h2{font-size:18px;margin:0 0 4px}
+.tabs{display:flex;gap:6px;overflow-x:auto;border-bottom:1px solid var(--bd);margin-bottom:14px}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 8px;font:inherit;color:var(--mut);white-space:nowrap;cursor:pointer}
+.tabs button.on{color:var(--pri);border-color:var(--pri);font-weight:700}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:14px}
+.sub{color:var(--mut);font-size:14px;margin:0 0 12px}
+label{display:block;font-size:14px;margin:10px 0 4px}
+input[type=text],input[type=tel],select,textarea{width:100%;padding:11px 12px;border:1px solid var(--bd);border-radius:12px;font:inherit;background:var(--bg);color:var(--tx)}
+textarea{min-height:64px;resize:vertical}
+.opt{border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin:8px 0;cursor:pointer}
+.opt.on{border-color:var(--pri);background:var(--pri2)}
+.opt b{display:block}.opt span{color:var(--mut);font-size:13px}
+.btn{width:100%;padding:13px;border:0;border-radius:12px;background:var(--pri);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.btn2{padding:9px 12px;border:1px solid var(--pri);border-radius:10px;background:var(--pri2);color:var(--pri);font:inherit;cursor:pointer;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chip{padding:5px 12px;border-radius:99px;border:1px solid var(--bd);cursor:pointer;font-size:13px;background:var(--bg);color:var(--tx)}
+.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.note{background:var(--warn);color:var(--warnt);border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:12px}
+.msg{padding:10px 12px;border-radius:12px;font-size:14px;margin-top:10px;background:var(--pri2)}
+.msg.err{background:#fde8e8;color:#9b1c1c}
+.sb{border-top:1px dashed var(--bd);margin-top:14px;padding-top:6px}
+.badge{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--warn);color:var(--warnt);font-size:12px}
+.price{font-size:26px;font-weight:700;color:var(--pri)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.wal{font-size:20px;font-weight:700;letter-spacing:1px;direction:ltr;text-align:right}
+</style>
+</head>
+<body>
+<div class="w">
+  <h1>منصة أبحاث ثانية بكالوريا</h1>
+  <div class="tabs" id="tabs"></div>
+  <div id="app"></div>
+</div>
+<script>
+const CFG={single:50,pack:200,wallet:"01029541595",url:"https://thetwzfthonncrrqxub.supabase.co",key:"sb_publishable_rMCv2TntNz_w2BGCFg3djQ_kLLIzMJV"};
+const MAND=["اللغة العربية","اللغة الإنجليزية","التاريخ"];
+const TRACKS={"مسار الهندسة":["الكيمياء","البرمجة"],"مسار الطب":["الفيزياء","الرياضيات"],"المسار الأدبي":["علم النفس","اللغة الفرنسية"],"مسار إدارة الأعمال":["إدارة الأعمال والاقتصاد","المحاسبة والرياضيات المالية"]};
+const ALL=[...MAND,...Object.values(TRACKS).flat()];
+const NUM=["الأول","الثاني","الثالث","الرابع","الخامس"];
+let mem=[];
+const store={get(){try{return JSON.parse(localStorage.getItem("bk_reqs")||"[]")}catch(e){return mem}},set(v){mem=v;try{localStorage.setItem("bk_reqs",JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fresh=()=>({tab:"single",mode:"solo",members:[{name:"",phone:"",q:[1,2,3,4,5]}],track:"مسار الهندسة",fourth:"الكيمياء",subject:ALL[0],titles:{},qs:{},school:"",edu:"",pay:"فودافون كاش",proof:"",msg:"",err:0});
+let S=fresh();
+const subs=()=>S.tab==="single"?[S.subject]:[...MAND,S.fourth];
+const price=()=>S.tab==="single"?CFG.single:CFG.pack;
+function setF(k,v){S[k]=v}
+function setM(i,k,v){S.members[i][k]=v}
+function setT(s,v){S.titles[s]=v}
+function setQ(s,i,v){(S.qs[s]=S.qs[s]||["","","","",""])[i]=v}
+function go(t){S.tab=t;S.msg="";S.err=0;render()}
+function mode(m){S.mode=m;if(m==="solo")S.members=[{name:S.members[0].name,phone:"",q:[1,2,3,4,5]}];else if(S.members.length<2)S.members.push({name:"",phone:"",q:[]});if(m==="group")balance(true);render()}
+function addM(){if(S.members.length<5){S.members.push({name:"",phone:"",q:[]});balance(true);render()}}
+function delM(i){if(S.members.length>2){S.members.splice(i,1);balance(true);render()}}
+function balance(silent){const m=S.members.length;S.members.forEach(x=>x.q=[]);for(let n=1;n<=5;n++)S.members[(n-1)%m].q.push(n);if(!silent)render()}
+function togQ(i,n){const q=S.members[i].q;const k=q.indexOf(n);k<0?q.push(n):q.splice(k,1);render()}
+function pickTrack(t){S.track=t;S.fourth=TRACKS[t][0];render()}
+function ai(){S.msg="الاقتراح بالذكاء الاصطناعي هيشتغل بعد ربط الباك إند (Gemini).";S.err=0;render()}
+function copyW(){try{navigator.clipboard.writeText(CFG.wallet)}catch(e){}S.msg="تم نسخ الرقم";S.err=0;render()}
+function proof(inp){S.proof=inp.files&&inp.files[0]?inp.files[0].name:"";}
+function secData(){
+  let h=`<div class="card"><h2>1. البيانات الدراسية</h2><p class="sub">تُطبع على غلاف البحث.</p>
+  <label>اسم المدرسة</label><input type="text" value="${esc(S.school)}" oninput="setF('school',this.value)">
+  <label>الإدارة التعليمية</label><input type="text" value="${esc(S.edu)}" oninput="setF('edu',this.value)">`;
+  if(S.tab==="single"){
+    h+=`<label>المادة الدراسية</label><select onchange="setF('subject',this.value);render()">${ALL.map(s=>`<option ${s===S.subject?"selected":""}>${s}</option>`).join("")}</select>`;
+  }else{
+    h+=`<label>اختر مسارك</label>`+Object.keys(TRACKS).map(t=>`<div class="opt ${t===S.track?"on":""}" onclick="pickTrack('${t}')"><b>${t}</b><span>${TRACKS[t].join(" أو ")}</span></div>`).join("");
+    h+=`<label>المادة الرابعة</label><div class="chips">${TRACKS[S.track].map(s=>`<span class="chip ${s===S.fourth?"on":""}" onclick="setF('fourth','${s}');render()">${s}</span>`).join("")}</div>
+    <p class="sub" style="margin-top:8px">المواد الأربع: ${[...MAND,S.fourth].join(" · ")}</p>`;
+  }
+  return h+`</div>`;
+}
+function secPart(){
+  let h=`<div class="card"><h2>2. المشاركة وتوزيع الأسئلة</h2><p class="sub">بحث فردي أو مجموعة من 2 إلى 5 طلاب.</p>
+  <div class="opt ${S.mode==="solo"?"on":""}" onclick="mode('solo')"><b>طالب واحد</b><span>مسؤول عن الأسئلة الخمسة كاملة</span></div>
+  <div class="opt ${S.mode==="group"?"on":""}" onclick="mode('group')"><b>مجموعة طلاب</b><span>كل طالب يتولى أسئلة محددة</span></div>`;
+  if(S.mode==="solo"){
+    h+=`<label>اسم الطالب في الغلاف</label><input type="text" value="${esc(S.members[0].name)}" oninput="setM(0,'name',this.value)">`;
+  }else{
+    h+=`<div class="row" style="margin:10px 0"><button class="btn2" onclick="addM()">+ إضافة طالب (${S.members.length}/5)</button><button class="btn2" onclick="balance()">توزيع متوازن</button></div>`;
+    S.members.forEach((m,i)=>{h+=`<div class="sb"><div class="row" style="justify-content:space-between"><b>الطالب ${i+1}</b>${i>1?`<button class="chip" onclick="delM(${i})">حذف</button>`:""}</div>
+    <label>الاسم كاملاً</label><input type="text" value="${esc(m.name)}" oninput="setM(${i},'name',this.value)">
+    <label>رقم الهاتف (اختياري)</label><input type="tel" value="${esc(m.phone)}" oninput="setM(${i},'phone',this.value)">
+    <label>الأسئلة المكلف بها</label><div class="chips">${[1,2,3,4,5].map(n=>`<span class="chip ${m.q.includes(n)?"on":""}" onclick="togQ(${i},${n})">السؤال ${n}</span>`).join("")}</div></div>`});
+  }
+  return h+`</div>`;
+}
+function secQs(){
+  let h=`<div class="card"><h2>3. العناوين والأسئلة الخمسة</h2><p class="sub">لكل سؤال مبحث مستقل ومتعمق.</p>`;
+  subs().forEach(s=>{
+    const q=S.qs[s]||["","","","",""];
+    h+=`<div class="sb"><b>${s}</b><div style="margin:6px 0"><button class="btn2" onclick="ai()">اقتراح بالذكاء الاصطناعي</button></div>
+    <label>عنوان البحث</label><input type="text" value="${esc(S.titles[s]||"")}" oninput="setT('${s}',this.value)">`;
+    for(let i=0;i<5;i++)h+=`<label>السؤال ${NUM[i]}</label><textarea oninput="setQ('${s}',${i},this.value)">${esc(q[i])}</textarea>`;
+    h+=`</div>`;
+  });
+  return h+`</div>`;
+}
+function secPay(){
+  return `<div class="card"><h2>4. سداد الرسوم</h2><p class="sub">لا يبدأ التوليد إلا بعد مراجعة الإدارة لإثبات التحويل.</p>
+  <div class="price">${price()} جنيه</div>
+  <div class="opt on"><b>${esc(S.pay)}</b></div>
+  <div class="card" style="background:var(--bg);margin:10px 0"><div class="sub">رقم التحويل:</div><div class="wal">${esc(CFG.wallet)}</div><button class="btn2" style="margin-top:8px" onclick="copyW()">نسخ الرقم</button></div>
+  <label>رفع إثبات الدفع (صورة أو PDF، حتى 10 ميجابايت)</label><input type="file" accept="image/*,.pdf" onchange="proof(this)">
+  ${S.proof?`<p class="sub">الملف: ${esc(S.proof)}</p>`:""}
+  <div style="margin-top:14px"><button class="btn" onclick="submit()">إرسال الطلب للمراجعة (${price()} ج.م)</button></div>
+  ${S.msg?`<div class="msg ${S.err?"err":""}" id="msg">${esc(S.msg)}</div>`:""}</div>`;
+}
+function submit(){
+  const m=[];
+  if(!S.members[0].name.trim())m.push("اكتب اسم الطالب");
+  if(S.mode==="group"){
+    if(S.members.some(x=>!x.name.trim()))m.push("اكتب أسماء كل الأعضاء");
+    for(let n=1;n<=5;n++)if(!S.members.some(x=>x.q.includes(n)))m.push("السؤال "+n+" غير مُسند");
+  }
+  subs().forEach(s=>{
+    if(!(S.titles[s]||"").trim())m.push("عنوان "+s+" ناقص");
+    const q=S.qs[s]||[];if([0,1,2,3,4].some(i=>!(q[i]||"").trim()))m.push("أسئلة "+s+" ناقصة");
+  });
+  if(!S.proof)m.push("ارفع إثبات الدفع");
+  if(m.length){S.msg=m.join(" · ");S.err=1;render();const e=document.getElementById("msg");if(e)e.scrollIntoView({block:"center"});return}
+  const r=store.get();
+  r.unshift({id:Date.now(),type:S.tab==="single"?"بحث مادة واحدة":"باكدج 4 مواد",subjects:subs(),titles:subs().map(s=>S.titles[s]),students:S.members.map(x=>x.name),amount:price(),date:new Date().toLocaleDateString("ar-EG"),status:"قيد المراجعة"});
+  store.set(r);
+  const keepTab=S.tab;S=fresh();S.msg="تم إرسال الطلب. هتلاقيه في تبويب أبحاثي.";go("my");
+}
+function secMy(){
+  const r=store.get();
+  let h=`<div class="card"><h2>أبحاثي</h2><p class="sub">متابعة حالة مراجعة الدفع وتحميل ملفات PDF الجاهزة.</p>
+  <div class="row"><button class="btn2" onclick="go('single')">+ طلب بحث مادة واحدة</button><button class="btn2" onclick="go('pack')">طلب باكدج 4 مواد</button></div></div>`;
+  if(S.msg&&!S.err)h+=`<div class="msg">${esc(S.msg)}</div>`;
+  if(!r.length)return h+`<div class="card"><b>لا توجد طلبات بعد</b></div>`;
+  return h+r.map(x=>`<div class="card"><div class="row" style="justify-content:space-between"><b>${x.type}</b><span class="badge">${x.status}</span></div>
+  <p class="sub">${x.subjects.join(" · ")}<br>الطلاب: ${x.students.join("، ")}<br>${x.amount} ج.م · ${x.date}</p></div>`).join("");
+}
+function render(){
+  const T=[["single","بحث مادة واحدة"],["pack","باكدج 4 مواد"],["my","أبحاثي"]];
+  document.getElementById("tabs").innerHTML=T.map(t=>`<button class="${S.tab===t[0]?"on":""}" onclick="go('${t[0]}')">${t[1]}</button>`).join("");
+  const a=document.getElementById("app");
+  if(S.tab==="my"){a.innerHTML=secMy();return}
+  a.innerHTML=`<div class="note">يتم تجهيز كل بحث بعد مراجعة الدفع. وقت التنفيذ المتوقع خلال 24 ساعة.</div>`+secData()+secPart()+secQs()+secPay();
+}
+render();
+</script>
+<style>input[type=password],input[type=file]{width:100%;padding:11px 12px;border:1px solid var(--bd);border-radius:12px;font:inherit;background:var(--bg);color:var(--tx)}a.btn2{display:inline-block;text-decoration:none}</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js"></script>
+<script>
+const sb=supabase.createClient(CFG.url,CFG.key);
+let U=null,P=null,A={mode:"login",msg:"",err:0},ORD=[],ADM=[];
+const ST={pending:"قيد مراجعة الدفع",approved:"تم قبول الدفع، جاري التجهيز",rejected:"الدفع مرفوض، راجع واتساب",done:"جاهز"};
+const em=p=>p.replace(/\D/g,"")+"@gmail.com";
+const val=id=>document.getElementById(id).value;
+function am(m){A={mode:m,msg:"",err:0};render()}
+function amsg(t){A.msg=t;A.err=1;render()}
+async function doAuth(){
+  const ph=val("a_ph").trim(),pw=val("a_pw"),nm=A.mode==="new"?val("a_nm").trim():"";
+  if(!/^01[0125]\d{8}$/.test(ph))return amsg("رقم الهاتف غير صحيح");
+  if(pw.length<6)return amsg("كلمة المرور 6 أحرف على الأقل");
+  if(A.mode==="new"&&!nm)return amsg("اكتب الاسم كاملاً");
+  let r;
+  if(A.mode==="new")r=await sb.auth.signUp({email:em(ph),password:pw,options:{data:{full_name:nm,phone:ph}}});
+  else{r=await sb.auth.signInWithPassword({email:em(ph),password:pw});if(r.error)r=await sb.auth.signInWithPassword({email:ph+"@bk.local",password:pw})}
+  if(r.error){const t=r.error.message||"";return amsg(/already|registered/i.test(t)?"الرقم ده مسجل قبل كده، جرّب تسجيل الدخول":/invalid login/i.test(t)?"الرقم أو كلمة المرور غلط":"حصلت مشكلة: "+t)}
+  await boot();
+}
+async function boot(){
+  if(/YOUR/.test(CFG.url)){A.msg="لازم تضيف بيانات Supabase في أول الملف (CFG).";A.err=1;render();return}
+  await loadWallet();const g=await sb.auth.getSession();U=g.data.session?g.data.session.user:null;
+  if(U){const r=await sb.from("profiles").select("*").eq("id",U.id).single();P=r.data;if(!S.members[0].name)S.members[0].name=(P&&P.full_name)||"";await load()}
+  render();
+}
+async function load(){
+  const r=await sb.from("orders").select("*").eq("user_id",U.id).order("created_at",{ascending:false});ORD=r.data||[];
+  if(P&&P.is_admin){const a=await sb.from("orders").select("*,profiles(full_name,phone)").order("created_at",{ascending:false});ADM=a.data||[]}
+}
+async function out(){await sb.auth.signOut();U=null;P=null;ORD=[];ADM=[];S=fresh();render()}
+function go(t){S.tab=t;S.msg="";S.err=0;render();if(U&&(t==="my"||t==="adm"))load().then(render);if(t==="single"||t==="pack")loadWallet().then(render)}
+function proof(i){const f=i.files&&i.files[0];if(f&&f.size>10485760){S.file=null;S.proof="";S.msg="الملف أكبر من 10 ميجا";S.err=1}else{S.file=f||null;S.proof=f?f.name:"";S.msg="";S.err=0}render()}
+function check(){
+  const m=[];if(!S.members[0].name.trim())m.push("اكتب اسم الطالب");
+  if(S.mode==="group"){if(S.members.some(x=>!x.name.trim()))m.push("اكتب أسماء كل الأعضاء");for(let n=1;n<=5;n++)if(!S.members.some(x=>x.q.includes(n)))m.push("السؤال "+n+" غير مُسند")}
+  subs().forEach(s=>{if(!(S.titles[s]||"").trim())m.push("عنوان "+s+" ناقص");const q=S.qs[s]||[];if([0,1,2,3,4].some(i=>!(q[i]||"").trim()))m.push("أسئلة "+s+" ناقصة")});
+  if(!S.file)m.push("ارفع إثبات التحويل");return m;
+}
+async function submit(){
+  if(S.busy)return;const w=await getWallet();if(w&&w!==CFG.wallet){CFG.wallet=w;S.msg="رقم المحفظة اتغيّر. حوّل على الرقم الجديد وارفع إثبات التحويل مرة تانية.";S.err=1;render();return}const m=check();
+  if(m.length){S.msg=m.join(" · ");S.err=1;render();const e=document.getElementById("msg");if(e)e.scrollIntoView({block:"center"});return}
+  S.busy=1;S.msg="جاري الإرسال...";S.err=0;render();
+  const ext=((S.file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,""))||"jpg";
+  const path=U.id+"/"+Date.now()+"."+ext;
+  const u=await sb.storage.from("proofs").upload(path,S.file);let e=u.error;
+  if(!e){const o=await sb.from("orders").insert({user_id:U.id,type:S.tab,subjects:subs(),amount:price(),proof_path:path,payload:{school:S.school,edu:S.edu,mode:S.mode,members:S.members,titles:S.titles,qs:S.qs}});e=o.error}
+  S.busy=0;
+  if(e){S.msg="حصلت مشكلة في الإرسال، جرب تاني";S.err=1;render();return}
+  const nm=S.members[0].name;S=fresh();S.members[0].name=nm;S.tab="my";await load();S.msg="تم إرسال الطلب. هتلاقيه في أبحاثي.";render();
+}
+function secAuth(){
+  const n=A.mode==="new";
+  return `<div class="note">الباكدج والأبحاث بتتجهز بعد مراجعة الدفع.</div><div class="card"><h2>${n?"حساب طالب جديد":"تسجيل الدخول"}</h2>
+  <div class="row" style="margin:8px 0"><button class="chip ${n?"":"on"}" onclick="am('login')">تسجيل الدخول</button><button class="chip ${n?"on":""}" onclick="am('new')">حساب جديد</button></div>
+  ${n?`<label>الاسم كاملاً</label><input id="a_nm" type="text">`:""}
+  <label>رقم الهاتف (المصري)</label><input id="a_ph" type="tel" inputmode="numeric" dir="ltr" placeholder="01012345678">
+  <label>كلمة المرور</label><input id="a_pw" type="password" dir="ltr" placeholder="6 أحرف على الأقل">
+  <div style="margin-top:14px"><button class="btn" onclick="doAuth()">${n?"إنشاء الحساب والمتابعة":"دخول إلى المنصة"}</button></div>
+  ${A.msg?`<div class="msg ${A.err?"err":""}">${esc(A.msg)}</div>`:""}</div>`;
+}
+function secPay(){
+  return `<div class="card"><h2>4. سداد الرسوم</h2><p class="sub">التحويل عن طريق فودافون كاش فقط. التجهيز بعد مراجعة إثبات التحويل.</p><div class="price">${price()} جنيه</div>
+  <div class="card" style="background:var(--bg);margin:10px 0"><div class="sub">حوّل على رقم محفظة فودافون كاش:</div><div class="wal">${esc(CFG.wallet)}</div><button class="btn2" style="margin-top:8px" onclick="copyW()">نسخ الرقم</button></div>
+  <label>رفع إثبات التحويل (صورة أو PDF حتى 10 ميجا)</label><input type="file" accept="image/*,.pdf" onchange="proof(this)">
+  ${S.proof?`<p class="sub">${esc(S.proof)}</p>`:""}
+  <div style="margin-top:14px"><button class="btn" onclick="submit()" ${S.busy?"disabled":""}>إرسال الطلب للمراجعة (${price()} ج.م)</button></div>
+  ${S.msg?`<div class="msg ${S.err?"err":""}" id="msg">${esc(S.msg)}</div>`:""}</div>`;
+}
+function secMy(){
+  let h=`<div class="card"><h2>أبحاثي</h2><p class="sub">تابع حالة الدفع واستلم بحثك.</p><div class="row"><button class="btn2" onclick="go('single')">+ بحث مادة واحدة</button><button class="btn2" onclick="go('pack')">باكدج 4 مواد</button></div></div>`;
+  if(S.msg&&!S.err)h+=`<div class="msg">${esc(S.msg)}</div>`;
+  if(!ORD.length)return h+`<div class="card"><b>لا توجد طلبات بعد</b></div>`;
+  return h+ORD.map(x=>`<div class="card"><div class="row" style="justify-content:space-between"><b>${x.type==="pack"?"باكدج 4 مواد":"بحث مادة واحدة"}</b><span class="badge">${ST[x.status]}</span></div>
+  <p class="sub">${x.subjects.map(esc).join(" · ")}<br>${x.amount} ج.م · ${new Date(x.created_at).toLocaleDateString("ar-EG")}</p>
+  ${x.result_url&&/^https:\/\//.test(x.result_url)?`<a class="btn2" href="${esc(x.result_url)}" target="_blank" rel="noopener">تحميل البحث</a>`:""}</div>`).join("");
+}
+function secAdm(){
+  return `<div class="card"><h2>رقم محفظة فودافون كاش</h2><input type="tel" id="w_in" dir="ltr" value="${esc(CFG.wallet)}"><button class="btn2" style="margin-top:8px" onclick="saveWallet()">حفظ الرقم</button>${S.msg?`<div class="msg ${S.err?"err":""}">${esc(S.msg)}</div>`:""}</div><div class="card"><h2>الطلبات (${ADM.length})</h2></div>`+ADM.map((x,i)=>{
+    const p=x.payload||{},pf=x.profiles||{};
+    const body=x.subjects.map(s=>s+": "+((p.titles&&p.titles[s])||"")+"\n"+((p.qs&&p.qs[s])||[]).join("\n")).join("\n\n");
+    const who=(p.members||[]).map(m=>m.name).join("، ");
+    return `<div class="card"><div class="row" style="justify-content:space-between"><b>${esc(pf.full_name)} · ${esc(pf.phone)}</b><span class="badge">${ST[x.status]}</span></div>
+    <p class="sub">${x.type==="pack"?"باكدج":"مادة"} · ${x.amount} ج.م · ${esc(who)}<br>${esc(p.school||"")} - ${esc(p.edu||"")}</p>
+    <details><summary>تفاصيل الطلب</summary><pre style="white-space:pre-wrap">${esc(body)}</pre></details>
+    <div class="row" style="margin:8px 0"><button class="btn2" onclick="showProof(${i})">عرض الإثبات</button><button class="btn2" onclick="setSt(${i},'approved')">قبول</button><button class="btn2" onclick="setSt(${i},'rejected')">رفض</button>
+    ${x._u?`<a class="btn2" href="${esc(x._u)}" target="_blank" rel="noopener">فتح الإثبات</a>`:""}</div>
+    <input type="text" id="r${i}" dir="ltr" placeholder="رابط البحث الجاهز https://" value="${esc(x.result_url||"")}"><button class="btn2" style="margin-top:6px" onclick="setRes(${i})">تسليم</button></div>`}).join("");
+}
+async function showProof(i){const r=await sb.storage.from("proofs").createSignedUrl(ADM[i].proof_path,300);if(r.data){ADM[i]._u=r.data.signedUrl;render()}}
+async function setSt(i,s){await sb.from("orders").update({status:s}).eq("id",ADM[i].id);await load();render()}
+async function setRes(i){const v=val("r"+i).trim();if(!/^https:\/\//.test(v))return;await sb.from("orders").update({result_url:v,status:"done"}).eq("id",ADM[i].id);await load();render()}
+function render(){
+  const tb=document.getElementById("tabs"),a=document.getElementById("app");
+  if(!U){tb.innerHTML="";a.innerHTML=secAuth();return}
+  const T=[["single","بحث مادة واحدة"],["pack","باكدج 4 مواد"],["my","أبحاثي"]];if(P&&P.is_admin)T.push(["adm","الإدارة"]);
+  tb.innerHTML=T.map(t=>`<button class="${S.tab===t[0]?"on":""}" onclick="go('${t[0]}')">${t[1]}</button>`).join("")+`<button onclick="out()">خروج</button>`;
+  a.innerHTML=S.tab==="my"?secMy():S.tab==="adm"?secAdm():`<div class="note">الأبحاث بتتجهز بعد مراجعة الدفع.</div>`+secData()+secPart()+secQs()+secPay();
+}
+async function getWallet(){try{const r=await sb.from("settings").select("value").eq("key","wallet").single();return r.data?r.data.value:null}catch(e){return null}}
+async function loadWallet(){const w=await getWallet();if(w)CFG.wallet=w}
+async function saveWallet(){const v=val("w_in").trim();if(!/^01[0125]\d{8}$/.test(v)){S.msg="رقم غير صحيح (11 رقم يبدأ بـ 01)";S.err=1;render();return}const r=await sb.from("settings").upsert({key:"wallet",value:v});if(r.error){S.msg="تعذر الحفظ";S.err=1}else{CFG.wallet=v;S.msg="تم حفظ الرقم الجديد";S.err=0}render()}
+boot();
+</script>
+</body>
+</html>
